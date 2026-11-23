@@ -41,6 +41,13 @@ class _ReportWidgetGui extends State<ReportWidget> {
                 print(value);
               },
             ),
+
+            OutlinedButton(
+              onPressed: () {
+                FirebaseTools.deleteReport(widget.model.id);
+              },
+              child: Row(children: [Text("Delete Report"), Icon(Icons.delete)]),
+            ),
           ],
         ),
       ],

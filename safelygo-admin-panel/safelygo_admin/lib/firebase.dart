@@ -9,11 +9,16 @@ class FirebaseTools {
   static CollectionReference user = FirebaseFirestore.instance.collection(
     "users",
   );
-
+  //updates the report based off the ID
   static Future<void> updateReportStatus(String id, String newStatus) async {
     await FirebaseFirestore.instance
         .collection("reports")
         .doc(id) // Replaced the redundant .where query lookup
         .update({"status": newStatus});
+  }
+
+  //Deletes the report based off the ID
+  static Future<void> deleteReport(String id) async {
+    await FirebaseFirestore.instance.collection("reports").doc(id).delete();
   }
 }

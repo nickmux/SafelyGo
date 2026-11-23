@@ -73,7 +73,7 @@ class SignUpState extends State<SignUp> {
           ),
         );
       } on FirebaseException catch (e) {
-        print("cry:${e.message!}");
+        throw Exception("Authentication failed! Reason:${e.message} ");
       }
     } else {
       print("Form invalid for one of the following displayed on screen");

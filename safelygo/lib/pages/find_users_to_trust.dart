@@ -35,7 +35,6 @@ class UsersPage extends StatelessWidget {
       }
     }
 
-    print(_shareCode);
     return Scaffold(
       body: SingleChildScrollView(
         padding: EdgeInsetsGeometry.all(32),

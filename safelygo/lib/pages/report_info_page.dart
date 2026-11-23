@@ -7,7 +7,7 @@ class ReportInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(report.title)),
+      appBar: AppBar(title: Text("Report Info:")),
 
       body: Padding(
         padding: EdgeInsetsGeometry.all(32),
@@ -78,24 +78,6 @@ class ReportInfo extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 128),
-              Card(
-                child: Center(
-                  child: Column(
-                    children: [
-                      Text(
-                        "Description:",
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight(300),
-                        ),
-                      ),
-                      SizedBox(height: 32),
-                      Text(report.description),
-                      SizedBox(height: 32),
-                    ],
-                  ),
-                ),
-              ),
             ],
           ),
         ),

@@ -31,6 +31,13 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
+        cardTheme: CardThemeData(
+          shape: Border(),
+          elevation: 3,
+        ), // add sharper edges to the cards
+        navigationBarTheme: NavigationBarThemeData(),
+        buttonTheme: ButtonThemeData(shape: LinearBorder()),
+
         // This is the theme of your application.
         //dark
         // TRY THIS: Try running your application with "flutter run". You'll see
@@ -44,9 +51,21 @@ class MyApp extends StatelessWidget {
         // state is not lost during the reload. To reset the state, use hot
         // restart instead.
         //
-        useMaterial3: false,
+        useMaterial3: true,
         useSystemColors: true,
-
+        iconTheme: IconThemeData(color: Color(0xFF4B5358)),
+        colorScheme: ColorScheme(
+          secondary: Color(0xFF104547),
+          onSecondary: Color(0xFFC0FFD2),
+          primary: Color.fromARGB(255, 148, 15, 66),
+          primaryContainer: Color(0xFF104547),
+          brightness: Brightness.light,
+          error: Color.fromARGB(255, 148, 15, 66),
+          onPrimary: Color(0xFF4B5358),
+          onError: Color.fromARGB(255, 148, 15, 66),
+          surface: Color(0xFFD2D6EF),
+          onSurface: Color(0xFF4B5358),
+        ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           border: OutlineInputBorder(

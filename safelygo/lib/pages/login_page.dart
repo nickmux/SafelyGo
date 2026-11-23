@@ -33,26 +33,7 @@ class _LoginPageState extends State<LoginPage> {
         MaterialPageRoute<void>(builder: (context) => AuthGateway()),
       );
     } on FirebaseAuthException catch (e) {
-      (() {
-        showDialog(
-          context: context,
-          builder: (BuildContext context) => Dialog(
-            child: Column(
-              mainAxisAlignment: .center,
-              children: <Widget>[
-                Text("$e"),
-                SizedBox(height: 4),
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: const Text('Close'),
-                ),
-              ],
-            ),
-          ),
-        );
-      });
+      throw Exception("Authentication failed! Reason:${e.message} ");
     }
   }
 
