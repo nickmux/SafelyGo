@@ -98,6 +98,7 @@ class AuthGateway extends StatelessWidget {
         if (snapshot.hasData && snapshot.data != null) {
           return const Hub();
         }
+        
         return LoginPage();
       }),
     );

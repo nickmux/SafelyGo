@@ -59,7 +59,7 @@ class _LoginPageState extends State<LoginPage> {
       ),
       resizeToAvoidBottomInset: true,
 
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsetsGeometry.directional(
           bottom: 20,
           top: 10,

@@ -23,16 +23,18 @@ class Reportsectionwidget extends StatelessWidget {
             return Text("Failed to retrieve SafelyGo's Reports");
           }
 
-          return ListView.builder(
-            itemCount: snapshot.data!.docs.length,
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) {
-              DocumentSnapshot doc = snapshot.data!.docs[index];
-              ReportModel report = ReportModel.fromDocument(doc);
+          return Card(
+            child: ListView.builder(
+              itemCount: snapshot.data!.docs.length,
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                DocumentSnapshot doc = snapshot.data!.docs[index];
+                ReportModel report = ReportModel.fromDocument(doc);
 
-              return ReportWidget(model: report);
-            },
+                return ReportWidget(model: report);
+              },
+            ),
           );
         }),
       ),

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseTools {
   //Reference to report collection
@@ -20,5 +21,10 @@ class FirebaseTools {
   //Deletes the report based off the ID
   static Future<void> deleteReport(String id) async {
     await FirebaseFirestore.instance.collection("reports").doc(id).delete();
+  }
+
+  //Deletes the user based off the ID
+  static Future<void> deleteUser(String id) async {
+    await FirebaseFirestore.instance.collection("users").doc(id).delete();
   }
 }

@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:safelygo_admin/widgets/ReportSectionWidget.dart';
+import 'package:safelygo_admin/widgets/UserSectionWidget.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -106,13 +107,15 @@ class _MyHomePageState extends State<MyHomePage> {
           //
           // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
           // action in the IDE, or press "p" in the console), to see the
+
           direction: .vertical,
           children: [
-            Card(
-              child: Column(
-                children: [Text("User Reports"), Reportsectionwidget()],
-              ),
-            ),
+            SizedBox(width: 32),
+            Text("User Reports"),
+            Reportsectionwidget(),
+            SizedBox(width: 32),
+            Text("Users"),
+            UserSectionWidget(),
           ],
         ),
       ),
